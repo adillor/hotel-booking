@@ -18,5 +18,12 @@ class Room:
     def status(self):
         return self._status
 
+    def book(self):
+        """Бос бөлмені брондалған күйге ауыстырады; сәтті болса True қайтарады."""
+        if self._status != "бос":
+            return False
+        self._status = "брондалған"
+        return True
+
     def __str__(self):
         return f"Room({self._number}, {self._price} ₸, {self._status})"
